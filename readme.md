@@ -1,6 +1,6 @@
 # MIT 6.0001 · Introduction to Computer Science and Programming in Python
 
-Mahmoud Ashraf’s solutions to the six Fall 2016 problem sets. Each row links to the original assignment and the Python files for each part.
+Solutions to the six Fall 2016 problem sets. Each row links to the original assignment and the Python files for each part.
 
 | Problem set | What you’ll practice | Solutions |
 | --- | --- | --- |
