@@ -5,6 +5,7 @@
 
 import feedparser
 import string
+from pathlib import Path
 import time
 import threading
 from project_util import translate_html
@@ -228,9 +229,8 @@ def read_trigger_config(filename):
     """
     # We give you the code to read in the file and eliminate blank lines and
     # comments. You don't need to know how it works for now!
-    trigger_file = open(filename, 'r')
     lines = []
-    for line in trigger_file:
+    for line in Path(filename).read_text().splitlines():
         line = line.rstrip()
         if not (len(line) == 0 or line.startswith('//')):
             lines.append(line)
@@ -278,7 +278,7 @@ def main_thread(master):
 
         # Problem 11
         # TODO: After implementing read_trigger_config, uncomment this line 
-        triggerlist = read_trigger_config('triggers.txt')
+        triggerlist = read_trigger_config(Path(__file__).with_name("triggers.txt"))
         
         # HELPER CODE - you don't need to understand this!
         # Draws the popup window that displays the filtered stories

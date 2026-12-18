@@ -11,8 +11,9 @@
 # (so be sure to read the docstrings!)
 import random
 import string
+from pathlib import Path
 
-WORDLIST_FILENAME = "words.txt"
+WORDLIST_FILENAME = Path(__file__).with_name("words.txt")
 
 
 def load_words():
@@ -23,12 +24,7 @@ def load_words():
     to finish.
     """
     print("Loading word list from file...")
-    # inFile: file
-    inFile = open(WORDLIST_FILENAME, 'r')
-    # line: string
-    line = inFile.readline()
-    # wordlist: list of strings
-    wordlist = line.split()
+    wordlist = WORDLIST_FILENAME.read_text().split()
     print("  ", len(wordlist), "words loaded.")
     return wordlist
 

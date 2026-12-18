@@ -4,6 +4,7 @@
 # Time Spent: -
 
 import string
+from pathlib import Path
 from ps4a import get_permutations
 
 ### HELPER CODE ###
@@ -19,12 +20,7 @@ def load_words(file_name):
     '''
     
     print("Loading word list from file...")
-    # inFile: file
-    inFile = open(file_name, 'r')
-    # wordlist: list of strings
-    wordlist = []
-    for line in inFile:
-        wordlist.extend([word.lower() for word in line.split(' ')])
+    wordlist = Path(file_name).read_text().lower().split()
     print("  ", len(wordlist), "words loaded.")
     return wordlist
 
@@ -45,13 +41,13 @@ def is_word(word_list, word):
     False
     '''
     word = word.lower()
-    word = word.strip(" !@#$%^&*()-_+={}[]|\:;'<>?,./\"")
+    word = word.strip(" !@#$%^&*()-_+={}[]|\\:;'<>?,./\"")
     return word in word_list
 
 
 ### END HELPER CODE ###
 
-WORDLIST_FILENAME = 'words.txt'
+WORDLIST_FILENAME = Path(__file__).with_name("words.txt")
 
 # you may find these constants helpful
 VOWELS_LOWER = 'aeiou'

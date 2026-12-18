@@ -4,6 +4,7 @@
 # Time Spent: -
 
 import string
+from pathlib import Path
 
 ### HELPER CODE ###
 def load_words(file_name):
@@ -15,12 +16,7 @@ def load_words(file_name):
     take a while to finish.
     '''
     print("Loading word list from file...")
-    # inFile: file
-    inFile = open(file_name, 'r')
-    # wordlist: list of strings
-    wordlist = []
-    for line in inFile:
-        wordlist.extend([word.lower() for word in line.split(' ')])
+    wordlist = Path(file_name).read_text().lower().split()
     print("  ", len(wordlist), "words loaded.")
     return wordlist
 
@@ -42,7 +38,7 @@ def is_word(word_list, word):
     False
     '''
     word = word.lower()
-    word = word.strip(" !@#$%^&*()-_+={}[]|\:;'<>?,./\"")
+    word = word.strip(" !@#$%^&*()-_+={}[]|\\:;'<>?,./\"")
     return word in word_list
 
 
@@ -51,14 +47,11 @@ def get_story_string():
     """
     Returns: a story in encrypted text.
     """
-    f = open("story.txt", "r")
-    story = str(f.read())
-    f.close()
-    return story
+    return Path(__file__).with_name("story.txt").read_text()
 
 ### END HELPER CODE ###
 
-WORDLIST_FILENAME = 'words.txt'
+WORDLIST_FILENAME = Path(__file__).with_name("words.txt")
 
 
 class Message(object):

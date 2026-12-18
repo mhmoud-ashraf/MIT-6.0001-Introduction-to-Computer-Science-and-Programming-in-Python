@@ -10,6 +10,7 @@
 import math
 import random
 import string
+from pathlib import Path
 
 VOWELS = 'aeiou'
 CONSONANTS = 'bcdfghjklmnpqrstvwxyz'
@@ -23,7 +24,7 @@ SCRABBLE_LETTER_VALUES = {
 # Helper code
 # (you don't need to understand this helper code)
 
-WORDLIST_FILENAME = "words.txt"
+WORDLIST_FILENAME = Path(__file__).with_name("words.txt")
 
 def load_words():
     """
@@ -34,12 +35,7 @@ def load_words():
     """
     
     print("Loading word list from file...")
-    # inFile: file
-    inFile = open(WORDLIST_FILENAME, 'r')
-    # wordlist: list of strings
-    wordlist = []
-    for line in inFile:
-        wordlist.append(line.strip().lower())
+    wordlist = WORDLIST_FILENAME.read_text().lower().split()
     print("  ", len(wordlist), "words loaded.")
     return wordlist
 
